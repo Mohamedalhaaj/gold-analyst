@@ -34,7 +34,8 @@ the day before to L_d = 16:30 UTC on EDT, 17:30 on EST). Then:
    experimental-cc-routine-2026-04-01`, `anthropic-version: 2023-06-01` and the body `{}` (no text). 2xx is a fire;
    after 429, 5xx or a connection error it retries once 60 s later; no try starts after T + 10 min. A seventh fire on a
    model day is logged `fire_cap` and not sent. From MODE.json `a16_from` on (§16.18 A16) R's day cap and this guard
-   are 10: `day_cap` at ten wakes, `fire_cap` at an eleventh fire.
+   are 10: `day_cap` at ten wakes, `fire_cap` at an eleventh fire. From MODE.json `a20_from` on (§16.18 A20) both are
+   16 (`capsFor`): `day_cap` at sixteen wakes, `fire_cap` at a seventeenth fire.
    From MODE.json `a17_from` on (§16.18 A17) the watcher acts at the checks of G_X(d), which runs on to day_end(d) −
    90 min; it reads every candidate's call status and plan action and adds the time windows it fired. A check whose
    T + 30 min is the exit of a `called` trade (no `review_close` or `called` reverse entering since its entry, and at

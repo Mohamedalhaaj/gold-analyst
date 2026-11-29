@@ -145,9 +145,25 @@ def a17_applies(mode_doc, day):
     return a is not None and day >= a
 
 
+def a20_from(mode_doc):
+    """MODE.json `a20_from` as a date, or None (§16.18 A20, R-AN-5): the first model day of amendment A20. Its
+    validity (a17_from set, a20_from >= a17_from, the build and the watcher on inbox main the evening before) is the
+    judge's A20 `a20_from` check; the code applies the value as written, as it does a17_from."""
+    v = (mode_doc or {}).get("a20_from")
+    return dt.date.fromisoformat(v) if v else None
+
+
+def a20_applies(mode_doc, day):
+    a = a20_from(mode_doc)
+    return a is not None and day >= a
+
+
 def day_cap(mode_doc, day):
-    """R-AN-89 step 2's cap for model day `day`: 10 from a16_from on (§16.18 A16), else 6."""
+    """R-AN-89 step 2's cap for model day `day`: 16 from a20_from on (§16.18 A20), 10 from a16_from on (§16.18 A16),
+    else 6."""
     from . import wake
+    if a20_applies(mode_doc, day):
+        return wake.DAY_CAP_A20
     return wake.DAY_CAP_A16 if a16_applies(mode_doc, day) else wake.DAY_CAP
 
 

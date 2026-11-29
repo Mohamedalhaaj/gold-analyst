@@ -182,6 +182,20 @@ test("A16: from a16_from on the day cap and the fire guard are 10; the day befor
   assert.equal((await check(before, `${D}T09:30:00Z`)).decision, "day_cap", "a day before a16_from keeps 6");
 });
 
+test("A20: from a20_from on ten wakes do not cap (the cap and the fire guard are 16); the day before keeps 10", async () => {
+  const ten = new World({ bars: BARS, a15_from: "2026-11-02", a16_from: "2026-11-02", a20_from: D });
+  await seedTriggers(ten, [...EARLY.slice(0, 5), ...EARLY10.slice(6, 10)], true);
+  onMain(ten, win("W1"), "stay_out", { terminal: true });
+  assert.equal((await check(ten, `${D}T09:30:00Z`)).decision, "W1b", "ten wakes on an A20 day: not capped");
+  const fc = new World({ bars: BARS, a15_from: "2026-11-02", a16_from: "2026-11-02", a20_from: D });
+  await seedTriggers(fc, EARLY10, false); // ten fires that never got an attempt: under the guard of 16
+  assert.equal((await check(fc, `${D}T09:30:00Z`)).decision, "W1b", "ten fires logged: under the guard");
+  const before = new World({ bars: BARS, a15_from: "2026-11-02", a16_from: "2026-11-02", a20_from: "2026-11-05" });
+  await seedTriggers(before, [...EARLY.slice(0, 5), ...EARLY10.slice(6, 10)], true);
+  onMain(before, win("W1"), "stay_out", { terminal: true });
+  assert.equal((await check(before, `${D}T09:30:00Z`)).decision, "day_cap", "a day before a20_from keeps 10");
+});
+
 test("consumed conditions come from the attempts' wake.reason", async () => {
   // y_low consumed by a trigger at 06:00 (g = 360 at 12:00), every other condition false or consumed too
   const world = new World({ bars: BARS });

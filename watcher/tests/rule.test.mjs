@@ -198,3 +198,12 @@ test("classification of a Twelve Data response (R-AN-87, 30-minute datetimes)", 
   assert.deepEqual([e.td_code, e.reason], [429, "credits"]);
   assert.equal(W.classifyTd(200, enc({ status: "error", code: 401 })).reason, "key");
 });
+
+test("§16.18 A20: the day cap and the fire guard are 16 from a20_from", () => {
+  const m = { a16_from: "2026-11-02", a20_from: "2026-11-11" };
+  assert.deepEqual(W.capsFor(m, "2026-11-10"), { cap: 10, fireCap: 10 });
+  assert.deepEqual(W.capsFor(m, "2026-11-11"), { cap: 16, fireCap: 16 });
+  assert.deepEqual(W.capsFor({ a20_from: "2026-11-11" }, "2026-11-10"), { cap: 6, fireCap: 6 });
+  assert.deepEqual(W.capsFor({}, "2026-11-11"), { cap: 6, fireCap: 6 });
+  assert.deepEqual(W.capsFor(null, "2026-11-11"), { cap: 6, fireCap: 6 });
+});

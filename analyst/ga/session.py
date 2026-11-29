@@ -272,7 +272,7 @@ class Session:
         if paths.a15_applies(mode_doc, w.day):
             trades = []                              # R(T) without step 1: open trades never gate (§16.18 A15)
         T = w.check_utc
-        cap = paths.day_cap(mode_doc, w.day)         # 10 from a16_from on (§16.18 A16), else 6
+        cap = paths.day_cap(mode_doc, w.day)         # 16 from a20_from on (§16.18 A20), 10 from a16_from on, else 6
         if wake.open_trades(trades, T):
             raise Refusal("trade_open")
         if len(wake.earlier(wakes, T)) >= cap:

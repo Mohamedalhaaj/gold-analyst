@@ -772,7 +772,8 @@ class Merge:
     def _skip_status(self, mode, w):
         """R-AN-39 step 2 (§16.18 A14), for a W1, W2, W1b or W2b window without an attempt: (`skipped:trade_open`,
         the open trade's call_id) when an earlier window of its day has terminal `called` and an exit_utc later
-        than w's entry_utc; else (`skipped:day_cap`, the count) when 6 (10 from a16_from on, §16.18 A16) or more
+        than w's entry_utc; else (`skipped:day_cap`, the count) when 6 (10 from a16_from on, §16.18 A16; 16 from
+        a20_from on, §16.18 A20) or more
         earlier windows of its day have an accepted attempt; else None."""
         if w.kind in WAKE_KINDS:
             return None

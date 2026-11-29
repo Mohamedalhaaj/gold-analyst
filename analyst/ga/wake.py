@@ -21,6 +21,7 @@ A14) apply the same text. Nothing here reads a file, a clock or the network.
 
 §16.18 A16 (R-AN-89): for model days >= MODE.json a16_from the cap of step 2 is 10 (DAY_CAP_A16) instead of 6;
 callers pass it as `cap` (paths.day_cap). Every other step is unchanged.
+§16.18 A20 (R-AN-89): for model days >= MODE.json a20_from that cap is 16 (DAY_CAP_A20).
 
 §16.18 A17 (A17-R2, A17-R3): for model days >= MODE.json a17_from the caller passes `a17=True` and `subject`, the
 call_id of the trade of d whose exit is T + 30 min and that no earlier window closed, with exit <= day_end(d) − 60
@@ -37,6 +38,7 @@ from . import clock, rec
 CONDITIONS = ("asia_up", "asia_dn", "y_high", "y_low", "move")
 DAY_CAP = 6
 DAY_CAP_A16 = 10                                             # §16.18 A16: from a16_from on
+DAY_CAP_A20 = 16                                             # §16.18 A20: from a20_from on
 PRIOR_DAYS = 20
 MIN_GAP = 60
 MOVE_GAP = 120

@@ -17,6 +17,8 @@
 // §16.18 A16 (R-AN-89, R-AN-91): for model days >= MODE.json a16_from R's day cap (step 2) and the fire guard are 10
 // instead of 6; every other step, read, request, log and secret is unchanged.
 //
+// §16.18 A20 (R-AN-89, R-AN-91): for model days >= MODE.json a20_from both are 16 (capsFor); nothing else changes.
+//
 // §16.18 A17 (A17-R3, A17-R10): for model days >= MODE.json a17_from the watcher acts at the checks of G_X(d) (G(d) plus
 // L_d + 30 min .. day_end(d) − 90 min). It reads every candidate's call status and plan action (terminal on main, else
 // call file on main, else on its call branch) and adds the time windows it fired (log decision `time`). The subject of
@@ -48,6 +50,17 @@ const FIRE_CAP = 6; // fires a model day (a guard; R's cap of 6 wakes is the rul
 const DAY_CAP = 6; // R-AN-89 step 2
 const FIRE_CAP_A16 = 10; // §16.18 A16: from a16_from on
 const DAY_CAP_A16 = 10; // §16.18 A16: from a16_from on
+const FIRE_CAP_A20 = 16; // §16.18 A20: from a20_from on
+const DAY_CAP_A20 = 16; // §16.18 A20: from a20_from on
+
+/** The day cap of R's step 2 and the fire guard of model day d (YYYY-MM-DD) under MODE.json (§16.18 A16, A20). */
+function capsFor(modeDoc, d) {
+  const a16 = modeDoc && typeof modeDoc.a16_from === "string" ? modeDoc.a16_from : null;
+  const a20 = modeDoc && typeof modeDoc.a20_from === "string" ? modeDoc.a20_from : null;
+  if (a20 !== null && d >= a20) return { cap: DAY_CAP_A20, fireCap: FIRE_CAP_A20 };
+  if (a16 !== null && d >= a16) return { cap: DAY_CAP_A16, fireCap: FIRE_CAP_A16 };
+  return { cap: DAY_CAP, fireCap: FIRE_CAP };
+}
 const READ_TIMEOUT_MS = 10_000;
 const CONDITIONS = ["asia_up", "asia_dn", "y_high", "y_low", "move"];
 const LONDON = "Europe/London";
@@ -528,9 +541,7 @@ async function runCheck(scheduledMs, env, io) {
   if (modeDoc && (a14 === null || d < a14)) return null; // A14 does not apply to d
   const a15 = modeDoc && typeof modeDoc.a15_from === "string" ? modeDoc.a15_from : null;
   const reviews = a15 !== null && d >= a15; // A15: no O(T), never `trade_open`
-  const a16 = modeDoc && typeof modeDoc.a16_from === "string" ? modeDoc.a16_from : null;
-  const cap = a16 !== null && d >= a16 ? DAY_CAP_A16 : DAY_CAP; // A16: 10 from a16_from on
-  const fireCap = a16 !== null && d >= a16 ? FIRE_CAP_A16 : FIRE_CAP;
+  const { cap, fireCap } = capsFor(modeDoc, d); // A16: 10 from a16_from on; A20: 16 from a20_from on
   const a17v = modeDoc && typeof modeDoc.a17_from === "string" ? modeDoc.a17_from : null;
   const a17 = a17v !== null && d >= a17v && reviews; // A17: G_X(d) and the time step
   if (!a17 && !inGrid(d, T)) return null; // beyond L_d only an A17 day acts
@@ -652,6 +663,6 @@ export default {
     tday, isWeekday, localToUtc, modelDayEnd, lastCheck, grid, inGrid, inTimeGrid, scheduledWindows, triggerWindow,
     timeWindow,
     isHolidayDay, isHolidayFor, median, conditionsAt, ruleR, tdUrl, classifyTd, tdRequest, readWindow, fire, runCheck,
-    handleFetch, HOLIDAYS_CSV, INBOX_REPO, CONDITIONS,
+    handleFetch, HOLIDAYS_CSV, INBOX_REPO, CONDITIONS, capsFor,
   },
 };

@@ -139,6 +139,11 @@ advice and it never trades. Nobody has shown that the analyst has an edge; the e
   `ga/session.py` (`start`'s time window, `refused not_due`), `ga/settle_run.py` and `prompts/system.md` ("Time
   decisions") carry it; the watcher fires time windows (log decision `time`). The canary's count does not restart,
   but it does not end before 5 trading days from a17_from with at least 5 time decisions.
+- Amendment A20 (§16.18 A20), for model days on or after MODE.json `a20_from` (null: everything as above): R-AN-89's
+  day cap is 16 instead of 10 (`paths.day_cap`, `wake.DAY_CAP_A20`, `start`'s `day_cap` gate, the closer's
+  `skipped:day_cap`, and the watcher's `capsFor`: its cap and its fire guard). Nothing else changes: contexts stay
+  `analyst-context/6`, plans `analyst-plan/4`, and the instructions are untouched. Days before a20_from are
+  unchanged, byte for byte.
 
 ## Layout
 - `analyst/ga/`: the frozen code (session scripts, probes, context, D_ref, merge, settlement, state). The session uses
