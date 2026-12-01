@@ -129,20 +129,21 @@ JOLTS_2027 = ["2027-01-05", "2027-02-02", "2027-03-09", "2027-03-30", "2027-05-0
 
 def test_refresh_2026_12_01_jolts_2027():
     """The first logged refresh (analyst/ops_changes.csv, 2026-12-01): BLS's published 2027 JOLTS dates
-    (https://www.bls.gov/schedule/news_release/jolts.htm), 10:00 Eastern. ISM had not published 2027 yet,
-    so ISM stays null after its last 2026 row."""
+    (https://www.bls.gov/schedule/news_release/jolts.htm), 10:00 Eastern: 15:00Z in winter, 14:00Z from 14 March to
+    7 November. Later refreshes (ISM 2027 when ISM publishes) must not break this test, so it reads only JOLTS;
+    the build's nulls are test_null_after_a_kinds_last_event's."""
     rows = list(csv.DictReader(io.StringIO(_text(MACRO))))
     jolts = [r for r in rows if r["event"] == "JOLTS" and r["date"] >= "2027"]
     assert [r["date"] for r in jolts] == JOLTS_2027
     assert {r["source"] for r in jolts} == {"https://www.bls.gov/schedule/news_release/jolts.htm"}
     assert all(r["time_local"] == "10:00" and r["tz"] == "America/New_York" for r in jolts)
+    winter = {"2027-01-05", "2027-02-02", "2027-03-09", "2027-12-01"}
+    assert [r["ts_utc"] for r in jolts] == [f"{d} {'15' if d in winter else '14'}:00:00+00:00" for d in JOLTS_2027]
     e = _events()
     b = e.context_block(dt.date(2027, 1, 5))
     assert b["today"]["jolts"] == 1 and {"kind": "jolts", "utc": "2027-01-05T15:00:00Z"} in b["today_times_utc"]
     assert {"kind": "jolts", "utc": "2027-03-30T14:00:00Z"} in e.context_block(dt.date(2027, 3, 30))["today_times_utc"]
-    after = e.context_block(dt.date(2026, 12, 2))["today"]
-    assert after["jolts"] == 0 and after["ism_mfg"] is None
-    assert e.context_block(dt.date(2026, 12, 4))["today"]["ism_svc"] is None
+    assert e.context_block(dt.date(2026, 12, 2))["today"]["jolts"] == 0      # no longer null after 2026-12-01
 
 
 def test_a_repeated_row_is_listed_once():
