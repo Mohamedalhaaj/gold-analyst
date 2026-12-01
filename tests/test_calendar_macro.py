@@ -100,7 +100,8 @@ def test_old_kinds_are_labelled_too():
 
 
 def test_null_after_a_kinds_last_event():
-    e = _events()
+    """At the A12 build (the build copy: the live file may since have been refreshed, A12-D19)."""
+    e = _events(BUILD.read_text("utf-8"))
     assert e.context_block(dt.date(2026, 12, 1))["today"]["jolts"] == 1
     assert e.context_block(dt.date(2026, 12, 1))["today"]["ism_mfg"] == 1
     later = e.context_block(dt.date(2026, 12, 2))["today"]
@@ -112,7 +113,7 @@ def test_null_after_a_kinds_last_event():
 
 def test_a_refresh_turns_null_into_flags():
     """A12-D19: rows appended later (e.g. JOLTS 2027) give flags from that version of the file on."""
-    base = _text(MACRO)
+    base = BUILD.read_text("utf-8")
     assert _events(base).context_block(dt.date(2027, 1, 5))["today"]["jolts"] is None
     row = ("2027-01-05,JOLTS,10:00,America/New_York,2027-01-05 15:00:00+00:00,"
            "https://www.bls.gov/schedule/2027/01_sched.htm\n")
@@ -120,6 +121,28 @@ def test_a_refresh_turns_null_into_flags():
     assert b["today"]["jolts"] == 1
     assert {"kind": "jolts", "utc": "2027-01-05T15:00:00Z"} in b["today_times_utc"]
     assert _events(base + row).context_block(dt.date(2027, 1, 4))["today"]["jolts"] == 0
+
+
+JOLTS_2027 = ["2027-01-05", "2027-02-02", "2027-03-09", "2027-03-30", "2027-05-04", "2027-06-02",
+              "2027-06-29", "2027-08-03", "2027-08-31", "2027-10-05", "2027-11-02", "2027-12-01"]
+
+
+def test_refresh_2026_12_01_jolts_2027():
+    """The first logged refresh (analyst/ops_changes.csv, 2026-12-01): BLS's published 2027 JOLTS dates
+    (https://www.bls.gov/schedule/news_release/jolts.htm), 10:00 Eastern. ISM had not published 2027 yet,
+    so ISM stays null after its last 2026 row."""
+    rows = list(csv.DictReader(io.StringIO(_text(MACRO))))
+    jolts = [r for r in rows if r["event"] == "JOLTS" and r["date"] >= "2027"]
+    assert [r["date"] for r in jolts] == JOLTS_2027
+    assert {r["source"] for r in jolts} == {"https://www.bls.gov/schedule/news_release/jolts.htm"}
+    assert all(r["time_local"] == "10:00" and r["tz"] == "America/New_York" for r in jolts)
+    e = _events()
+    b = e.context_block(dt.date(2027, 1, 5))
+    assert b["today"]["jolts"] == 1 and {"kind": "jolts", "utc": "2027-01-05T15:00:00Z"} in b["today_times_utc"]
+    assert {"kind": "jolts", "utc": "2027-03-30T14:00:00Z"} in e.context_block(dt.date(2027, 3, 30))["today_times_utc"]
+    after = e.context_block(dt.date(2026, 12, 2))["today"]
+    assert after["jolts"] == 0 and after["ism_mfg"] is None
+    assert e.context_block(dt.date(2026, 12, 4))["today"]["ism_svc"] is None
 
 
 def test_a_repeated_row_is_listed_once():
