@@ -1,0 +1,25 @@
+{
+ "call_id": "2026-12-01_X1300",
+ "code_sha8": "e6aa8939",
+ "draw_id": "2026-12-01_X1300",
+ "kind": "call",
+ "manifest_sha256": "e6aa8939b65d243491b4085f84826fb32a7f4dab64fff69b9c1fe36eb33324fa",
+ "mode": "canary",
+ "n": 1,
+ "repo_head_sha": "2d2d6fc4c568b8f992228a302a86b007fdef136f",
+ "routine_prompt_sha256": "8ea40e411ddee6804b4f3292e350ecbbe2a4393d9b37f0dd1fffa8d9433bf8d3",
+ "schema": "analyst-attempt/2",
+ "self_reported": {
+  "cc_version": "2.1.333 (Claude Code)",
+  "model": null,
+  "note": "self-reported, unverified",
+  "session_id": "c5abadcb-9822-5117-8b20-dcea9c62cb18",
+  "started_utc": "2026-12-01T13:01:32Z"
+ },
+ "wake": {
+  "check_utc": "2026-12-01T13:00:00Z",
+  "kind": "time",
+  "reason": "2026-12-01_T0900",
+  "td": null
+ }
+}
