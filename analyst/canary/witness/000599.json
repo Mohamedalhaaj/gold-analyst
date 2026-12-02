@@ -1,0 +1,50 @@
+{
+ "comment": {
+  "body_sha256": "04548be6f1f6d74f030cb1d8fac42dc431e3010548e8645b6bee37150cf91a03",
+  "created_utc": "2026-12-02T16:50:31Z",
+  "id": 7352534065,
+  "issue": 1
+ },
+ "file_sha256": "0b0c250bd96b6620799c348ab3fcd884fb81e4fd7ef9f88ed09e96cb85b15130",
+ "id": "2026-12-02_W2b",
+ "kind": "call",
+ "mode": "canary",
+ "path": "analyst/canary/calls/2026-12-02_W2b.json",
+ "push": {
+  "activity_id": 52840121496,
+  "activity_type": "branch_creation",
+  "activity_utc": "2026-12-02T16:03:39Z",
+  "actor": "Mohamedalhaaj",
+  "after": "1e06c753f5b69d533cb8bde586d054df6bad9857",
+  "before": "0000000000000000000000000000000000000000",
+  "ref": "refs/heads/claude/analyst-canary-call-2026-12-02_W2b",
+  "repo": "Mohamedalhaaj/gold-analyst-inbox"
+ },
+ "reason": null,
+ "run": {
+  "attempt": 1,
+  "created_utc": "2026-12-02T16:50:04Z",
+  "event": "workflow_dispatch",
+  "id": 46929067741,
+  "workflow": "analyst-merge"
+ },
+ "schema": "analyst-witness/1",
+ "seq": 599,
+ "status": "accepted",
+ "terminal": null,
+ "window": {
+  "deadline_utc": "2026-12-02T16:15:00Z",
+  "entry_utc": "2026-12-02T16:30:00Z",
+  "time_source": "activity",
+  "time_utc": "2026-12-02T16:03:39Z",
+  "void": false
+ },
+ "writes": [
+  {
+   "path": "analyst/canary/calls/2026-12-02_W2b.json",
+   "record": null,
+   "sha256": "0b0c250bd96b6620799c348ab3fcd884fb81e4fd7ef9f88ed09e96cb85b15130"
+  }
+ ],
+ "written_utc": "2026-12-02T16:50:30Z"
+}
