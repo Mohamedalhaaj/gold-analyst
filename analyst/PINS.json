@@ -1,5 +1,7 @@
 {
- "effort": null,
+ "effort": "xhigh",
+ "effort_before": null,
+ "effort_from": "2026-12-07",
  "freeze_tag": "analyst-v1-freeze",
  "inbox_from_utc": "2026-10-24T02:40:00Z",
  "inbox_repo": "Mohamedalhaaj/gold-analyst-inbox",
