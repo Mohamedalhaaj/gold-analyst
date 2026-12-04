@@ -1,7 +1,7 @@
 {
  "schema": "analyst-routine-config/1",
- "exported_utc": "2026-10-27T22:36:26Z",
- "note": "Export after switching on the four routines for the canary (register R-AN-61, §16.18 A6, A7 and A9). raw = the RemoteTrigger update responses that switched analyst-w1, analyst-w2, analyst-lesson and analyst-revision on (2026-10-26 04:41:40Z to 04:41:43Z) and the RemoteTrigger get of analyst-probe (after C20 run 4), with the creator's account fields left out. The updates set only enabled: true; every response shows mcp_connections [] and enabled_plugins [], so no connector or plugin is attached. project: null for every routine; no response has a field whose name contains project, and the routines were created and updated only with RemoteTrigger (created_via http_api), never from a claude.ai project. Prompts are unchanged (prompt_sha256 equal to the previous export). Environment gold-analyst (env_01REwcJo2NSGXn64reopcvds) read in its dialog at claude.ai/code on 2026-10-26 between 04:20Z and 04:43Z: network access None (no allowed domain, so the package-manager list is off), one network secret for api.twelvedata.com (type Bearer, header Authorization, prefix apikey, value pasted by the owner from the macOS keychain item twelvedata-api-key; the list shows no Not sent marker, and C20 run 4 reached Twelve Data with HTTP 200 through it), no setup script, no environment variables. analyst-probe keeps its placeholder yearly cron and stays disabled: it is fired with run-now only. | Re-export 2026-10-27T22:36:26Z for register §16.18 A14 (R-AN-61): adds analyst-wake, created by the owner through the API at 2026-10-27T17:19:51Z with the same environment, repository, model, tools and prompt as analyst-w1 and no schedule (crons []); claude.ai attached every account connector at creation and the owner cleared them at 17:19:53Z (clear_mcp_connections); the client added its API trigger and token in claude.ai at 22:29:03Z. Its raw is the RemoteTrigger get of about 22:34Z with the creator's account fields left out and api_token_hint replaced (the hint of a live token is not published); mcp_connections [] and enabled_plugins []. The other five entries and the environment block are carried from the 2026-10-26 export unchanged: a RemoteTrigger list at about 22:35Z shows their updated_at unchanged since that export (analyst-w1..revision 2026-10-26T04:41:40Z..04:41:43Z, analyst-probe 2026-10-24) with no connector or plugin, and the environment was not edited since its 2026-10-26 reading. The account's other routines (wake-test, disabled, to be deleted by the client; dukascopy-diagnostic, disabled) run nothing for the analyst.",
+ "exported_utc": "2026-12-04T21:37:30Z",
+ "note": "Export after §16.18 A21 (register R-AN-61, A21-R1): analyst-w1, analyst-w2, analyst-wake, analyst-lesson and analyst-revision set to effort xhigh (Extra). raw = the RemoteTrigger update responses that set it (2026-12-04 21:35:51Z to 21:36:32Z; each body was the routine's own session_request with effort_level \"xhigh\" added and nothing else) and the RemoteTrigger get of analyst-probe (unchanged), with the creator's account fields and the run fields (last_fired_at, last_run) left out and analyst-wake's token hint replaced, as in the earlier exports. The API now carries the effort as job_config.ccr.session_context.effort_level and session_request.config.effort_level, and omits seven session_request.config fields that the previous export's responses listed, all empty or false there (active_mount_paths, auto_mode_soft_deny, metadata, otel_content_capture, owner_tagged_mcp_servers, prompt_cache_relay_enabled, subagents): it already omitted them before the switch (analyst-w1's get at 20:51:23Z), and analyst-probe's response, not updated, omits them too. The routine editor was tried first on analyst-w1 (21:34:21Z): its save also added an outcome branch (claude/magical-gates) and autofix_on_pr_create; the update at 21:35:51Z restored analyst-w1's own request with outcomes [] and only the effort added, and the editor was not used for the others. Every response shows mcp_connections [] and enabled_plugins [], so no connector or plugin is attached; project: null for every routine; repo the inbox only. The environment block is the previous export's, unchanged.",
  "environment": {
   "name": "gold-analyst",
   "network": {
@@ -34,7 +34,7 @@
    "crons": [
     "20 6,7 * * 1-5"
    ],
-   "effort": null,
+   "effort": "xhigh",
    "enabled": true,
    "environment": {
     "id": "env_01REwcJo2NSGXn64reopcvds",
@@ -91,6 +91,7 @@
         "Read",
         "Write"
        ],
+       "effort_level": "xhigh",
        "model": "claude-opus-5-5",
        "sources": [
         {
@@ -104,13 +105,12 @@
     },
     "mcp_connections": [],
     "name": "analyst-w1",
-    "next_run_at": "2026-10-26T06:20:00Z",
+    "next_run_at": "2026-12-07T06:20:00Z",
     "persist_session": false,
     "session_request": {
      "config": {
       "account_plugins": [],
       "account_skills": [],
-      "active_mount_paths": [],
       "allowed_tools": [
        "Bash",
        "Read",
@@ -118,17 +118,13 @@
       ],
       "auto_mode_allow": [],
       "auto_mode_environment": [],
-      "auto_mode_soft_deny": [],
       "builtin_tools": [],
       "disallowed_tools": [],
+      "effort_level": "xhigh",
       "file_mounts": [],
       "mcp_servers": [],
-      "metadata": {},
       "model": "claude-opus-5-5",
-      "otel_content_capture": [],
       "outcomes": [],
-      "owner_tagged_mcp_servers": [],
-      "prompt_cache_relay_enabled": false,
       "sources": [
        {
         "sparse_checkout_exclude_patterns": [],
@@ -137,7 +133,6 @@
         "url": "https://github.com/Mohamedalhaaj/gold-analyst-inbox"
        }
       ],
-      "subagents": [],
       "worktree": false
      },
      "environment_id": "env_01REwcJo2NSGXn64reopcvds",
@@ -164,7 +159,7 @@
      "tags": []
     },
     "suspension_reason": "",
-    "updated_at": "2026-10-26T04:41:40.988262Z"
+    "updated_at": "2026-12-04T21:35:51.850155Z"
    },
    "repo": "Mohamedalhaaj/gold-analyst-inbox",
    "trigger_id": "trig_01VcWkaMs4sHRnwM9TRNqw3s"
@@ -178,7 +173,7 @@
    "crons": [
     "50 12,13 * * 1-5"
    ],
-   "effort": null,
+   "effort": "xhigh",
    "enabled": true,
    "environment": {
     "id": "env_01REwcJo2NSGXn64reopcvds",
@@ -235,6 +230,7 @@
         "Read",
         "Write"
        ],
+       "effort_level": "xhigh",
        "model": "claude-opus-5-5",
        "sources": [
         {
@@ -248,13 +244,12 @@
     },
     "mcp_connections": [],
     "name": "analyst-w2",
-    "next_run_at": "2026-10-26T12:50:00Z",
+    "next_run_at": "2026-12-07T12:50:00Z",
     "persist_session": false,
     "session_request": {
      "config": {
       "account_plugins": [],
       "account_skills": [],
-      "active_mount_paths": [],
       "allowed_tools": [
        "Bash",
        "Read",
@@ -262,17 +257,13 @@
       ],
       "auto_mode_allow": [],
       "auto_mode_environment": [],
-      "auto_mode_soft_deny": [],
       "builtin_tools": [],
       "disallowed_tools": [],
+      "effort_level": "xhigh",
       "file_mounts": [],
       "mcp_servers": [],
-      "metadata": {},
       "model": "claude-opus-5-5",
-      "otel_content_capture": [],
       "outcomes": [],
-      "owner_tagged_mcp_servers": [],
-      "prompt_cache_relay_enabled": false,
       "sources": [
        {
         "sparse_checkout_exclude_patterns": [],
@@ -281,7 +272,6 @@
         "url": "https://github.com/Mohamedalhaaj/gold-analyst-inbox"
        }
       ],
-      "subagents": [],
       "worktree": false
      },
      "environment_id": "env_01REwcJo2NSGXn64reopcvds",
@@ -308,7 +298,7 @@
      "tags": []
     },
     "suspension_reason": "",
-    "updated_at": "2026-10-26T04:41:41.942938Z"
+    "updated_at": "2026-12-04T21:36:08.837431Z"
    },
    "repo": "Mohamedalhaaj/gold-analyst-inbox",
    "trigger_id": "trig_01RHb8M3VHaSk34Zsw42tQSf"
@@ -320,7 +310,7 @@
     "Write"
    ],
    "crons": [],
-   "effort": null,
+   "effort": "xhigh",
    "enabled": true,
    "environment": {
     "id": "env_01REwcJo2NSGXn64reopcvds",
@@ -378,6 +368,7 @@
         "Read",
         "Write"
        ],
+       "effort_level": "xhigh",
        "model": "claude-opus-5-5",
        "sources": [
         {
@@ -396,7 +387,6 @@
      "config": {
       "account_plugins": [],
       "account_skills": [],
-      "active_mount_paths": [],
       "allowed_tools": [
        "Bash",
        "Read",
@@ -404,17 +394,13 @@
       ],
       "auto_mode_allow": [],
       "auto_mode_environment": [],
-      "auto_mode_soft_deny": [],
       "builtin_tools": [],
       "disallowed_tools": [],
+      "effort_level": "xhigh",
       "file_mounts": [],
       "mcp_servers": [],
-      "metadata": {},
       "model": "claude-opus-5-5",
-      "otel_content_capture": [],
       "outcomes": [],
-      "owner_tagged_mcp_servers": [],
-      "prompt_cache_relay_enabled": false,
       "sources": [
        {
         "sparse_checkout_exclude_patterns": [],
@@ -423,7 +409,6 @@
         "url": "https://github.com/Mohamedalhaaj/gold-analyst-inbox"
        }
       ],
-      "subagents": [],
       "worktree": false
      },
      "environment_id": "env_01REwcJo2NSGXn64reopcvds",
@@ -450,7 +435,7 @@
      "tags": []
     },
     "suspension_reason": "",
-    "updated_at": "2026-10-27T22:29:03.954832Z"
+    "updated_at": "2026-12-04T21:36:18.301342Z"
    },
    "repo": "Mohamedalhaaj/gold-analyst-inbox",
    "trigger_id": "trig_01STf8G81pfuAst2WBNZ6Nbw"
@@ -464,7 +449,7 @@
    "crons": [
     "40 16 * * 2-6"
    ],
-   "effort": null,
+   "effort": "xhigh",
    "enabled": true,
    "environment": {
     "id": "env_01REwcJo2NSGXn64reopcvds",
@@ -521,6 +506,7 @@
         "Read",
         "Write"
        ],
+       "effort_level": "xhigh",
        "model": "claude-opus-5-5",
        "sources": [
         {
@@ -534,13 +520,12 @@
     },
     "mcp_connections": [],
     "name": "analyst-lesson",
-    "next_run_at": "2026-10-27T16:40:00Z",
+    "next_run_at": "2026-12-05T16:40:00Z",
     "persist_session": false,
     "session_request": {
      "config": {
       "account_plugins": [],
       "account_skills": [],
-      "active_mount_paths": [],
       "allowed_tools": [
        "Bash",
        "Read",
@@ -548,17 +533,13 @@
       ],
       "auto_mode_allow": [],
       "auto_mode_environment": [],
-      "auto_mode_soft_deny": [],
       "builtin_tools": [],
       "disallowed_tools": [],
+      "effort_level": "xhigh",
       "file_mounts": [],
       "mcp_servers": [],
-      "metadata": {},
       "model": "claude-opus-5-5",
-      "otel_content_capture": [],
       "outcomes": [],
-      "owner_tagged_mcp_servers": [],
-      "prompt_cache_relay_enabled": false,
       "sources": [
        {
         "sparse_checkout_exclude_patterns": [],
@@ -567,7 +548,6 @@
         "url": "https://github.com/Mohamedalhaaj/gold-analyst-inbox"
        }
       ],
-      "subagents": [],
       "worktree": false
      },
      "environment_id": "env_01REwcJo2NSGXn64reopcvds",
@@ -594,7 +574,7 @@
      "tags": []
     },
     "suspension_reason": "",
-    "updated_at": "2026-10-26T04:41:42.870459Z"
+    "updated_at": "2026-12-04T21:36:28.689923Z"
    },
    "repo": "Mohamedalhaaj/gold-analyst-inbox",
    "trigger_id": "trig_0118q3k77T6VWPoHa1g4k3PG"
@@ -608,7 +588,7 @@
    "crons": [
     "0 18,22 * * 6"
    ],
-   "effort": null,
+   "effort": "xhigh",
    "enabled": true,
    "environment": {
     "id": "env_01REwcJo2NSGXn64reopcvds",
@@ -665,6 +645,7 @@
         "Read",
         "Write"
        ],
+       "effort_level": "xhigh",
        "model": "claude-opus-5-5",
        "sources": [
         {
@@ -678,13 +659,12 @@
     },
     "mcp_connections": [],
     "name": "analyst-revision",
-    "next_run_at": "2026-10-31T18:02:01.879275Z",
+    "next_run_at": "2026-12-05T18:05:01.879275Z",
     "persist_session": false,
     "session_request": {
      "config": {
       "account_plugins": [],
       "account_skills": [],
-      "active_mount_paths": [],
       "allowed_tools": [
        "Bash",
        "Read",
@@ -692,17 +672,13 @@
       ],
       "auto_mode_allow": [],
       "auto_mode_environment": [],
-      "auto_mode_soft_deny": [],
       "builtin_tools": [],
       "disallowed_tools": [],
+      "effort_level": "xhigh",
       "file_mounts": [],
       "mcp_servers": [],
-      "metadata": {},
       "model": "claude-opus-5-5",
-      "otel_content_capture": [],
       "outcomes": [],
-      "owner_tagged_mcp_servers": [],
-      "prompt_cache_relay_enabled": false,
       "sources": [
        {
         "sparse_checkout_exclude_patterns": [],
@@ -711,7 +687,6 @@
         "url": "https://github.com/Mohamedalhaaj/gold-analyst-inbox"
        }
       ],
-      "subagents": [],
       "worktree": false
      },
      "environment_id": "env_01REwcJo2NSGXn64reopcvds",
@@ -738,7 +713,7 @@
      "tags": []
     },
     "suspension_reason": "",
-    "updated_at": "2026-10-26T04:41:43.610417Z"
+    "updated_at": "2026-12-04T21:36:32.893964Z"
    },
    "repo": "Mohamedalhaaj/gold-analyst-inbox",
    "trigger_id": "trig_013J1yEFxaN82wzpuytRpuTw"
@@ -836,7 +811,6 @@
      "config": {
       "account_plugins": [],
       "account_skills": [],
-      "active_mount_paths": [],
       "allowed_tools": [
        "Bash",
        "Read",
@@ -844,17 +818,12 @@
       ],
       "auto_mode_allow": [],
       "auto_mode_environment": [],
-      "auto_mode_soft_deny": [],
       "builtin_tools": [],
       "disallowed_tools": [],
       "file_mounts": [],
       "mcp_servers": [],
-      "metadata": {},
       "model": "claude-opus-5-5",
-      "otel_content_capture": [],
       "outcomes": [],
-      "owner_tagged_mcp_servers": [],
-      "prompt_cache_relay_enabled": false,
       "sources": [
        {
         "sparse_checkout_exclude_patterns": [],
@@ -863,7 +832,6 @@
         "url": "https://github.com/Mohamedalhaaj/gold-analyst-inbox"
        }
       ],
-      "subagents": [],
       "worktree": false
      },
      "environment_id": "env_01REwcJo2NSGXn64reopcvds",
