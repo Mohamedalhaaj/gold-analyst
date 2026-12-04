@@ -56,7 +56,10 @@ def test_canary_end_to_end(tmp_path):
     assert h.world.main_file(CANARY_CALL) == branch_bytes                      # copied byte for byte
     assert records.valid_call(call) and plan.derivable(call)
     assert call["status"] == "called" and call["side"] == 1 and call["canary_probe"] == probe
-    assert call["request"] == {"runner": "claude-code-routine", "model_set": "claude-opus-5-5", "effort_set": None}
+    pins = h.main_json("analyst/PINS.json")            # §16.18 A21: the request echoes PINS as main holds it at lock
+    assert pins["model"] == "claude-opus-5-5"
+    assert call["request"] == {"runner": "claude-code-routine", "model_set": pins["model"],
+                               "effort_set": pins.get("effort")}
     assert call["decision_utc"] == "2026-11-10T07:21:00Z" and call["attempt_n"] == 1
     t = h.main_json("analyst/canary/terminal/2026-11-10_W1.json")
     assert t["status"] == "called" and t["writer"] == "merge" and t["prev_chain_sha256"] == "0" * 64
