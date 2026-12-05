@@ -1,0 +1,20 @@
+{
+ "call_id": null,
+ "code_sha8": "e6aa8939",
+ "draw_id": "revision-v5",
+ "kind": "revision",
+ "manifest_sha256": "e6aa8939b65d243491b4085f84826fb32a7f4dab64fff69b9c1fe36eb33324fa",
+ "mode": "canary",
+ "n": 1,
+ "repo_head_sha": "c5108280ed31fdd3e4e12070a34cca1ccfb6ceed",
+ "routine_prompt_sha256": "8ea40e411ddee6804b4f3292e350ecbbe2a4393d9b37f0dd1fffa8d9433bf8d3",
+ "schema": "analyst-attempt/2",
+ "self_reported": {
+  "cc_version": "2.1.337 (Claude Code)",
+  "model": null,
+  "note": "self-reported, unverified",
+  "session_id": "109ff8fd-5e58-56a4-bb19-8f7bf31ebe7d",
+  "started_utc": "2026-12-05T18:05:36Z"
+ },
+ "wake": null
+}
