@@ -1,0 +1,19 @@
+{
+ "call_id": "2026-12-09_W1b",
+ "d_W": -3.825,
+ "entry_utc": "2026-12-09T10:00:00Z",
+ "exit_utc": "2026-12-09T14:00:00Z",
+ "head_sha": "acb983eeb6a24d8f1646b25c5dc0ae6b7060ca56",
+ "mid_entry": 3783.41,
+ "mid_entry_src": "open",
+ "mid_exit": 3779.585,
+ "mid_exit_src": "close",
+ "mode": "canary",
+ "model_day": "2026-12-09",
+ "run_id": 48463900333,
+ "schema": "analyst-twin/1",
+ "settled_utc": "2026-12-10T03:22:59Z",
+ "status": "final",
+ "terminal_status": "stay_out",
+ "window": "W1b"
+}
