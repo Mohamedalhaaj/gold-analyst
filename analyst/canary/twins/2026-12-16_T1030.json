@@ -1,0 +1,19 @@
+{
+ "call_id": "2026-12-16_T1030",
+ "d_W": -4.1335,
+ "entry_utc": "2026-12-16T11:00:00Z",
+ "exit_utc": "2026-12-16T15:00:00Z",
+ "head_sha": "9afc365ed2cba29af94c31d7ad7447bd8c1419e4",
+ "mid_entry": 3650.5785,
+ "mid_entry_src": "open",
+ "mid_exit": 3646.445,
+ "mid_exit_src": "close",
+ "mode": "canary",
+ "model_day": "2026-12-16",
+ "run_id": 49967474223,
+ "schema": "analyst-twin/1",
+ "settled_utc": "2026-12-17T03:25:23Z",
+ "status": "final",
+ "terminal_status": "called",
+ "window": "T"
+}
