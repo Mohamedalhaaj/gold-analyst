@@ -1,0 +1,35 @@
+{
+ "attempts": [
+  {
+   "n": 1,
+   "path": "analyst/canary/attempts/2026-12-23_W2_1.json",
+   "sha256": "2e79eb5920f095e5157448bfebc2a860ccd428eb2b005564fb560ecd7fab9af4",
+   "time_utc": "2026-12-23T13:50:55Z",
+   "void": false,
+   "witness_seq": 937
+  }
+ ],
+ "call": {
+  "lock_utc": "2026-12-23T13:53:20Z",
+  "path": "analyst/canary/calls/2026-12-23_W2.json",
+  "plan_status": "stay_out",
+  "push_sha": "f3f9da739a293e5c29c836971e99384ae65cb985",
+  "sha256": "768b6a38b0cc06e0e93b4b3d05a21850be8f0be9454f0f43eb4261cffc0007b4",
+  "time_source": "activity",
+  "witness_seq": 938
+ },
+ "call_id": "2026-12-23_W2",
+ "deadline_utc": "2026-12-23T14:15:00Z",
+ "detail": null,
+ "entry_utc": "2026-12-23T14:30:00Z",
+ "head_sha": "c0426b75ac05e0c49efa7c01411d5fe38c1d8790",
+ "mode": "canary",
+ "model_day": "2026-12-23",
+ "prev_chain_sha256": "58482a6be51e4fefc34de18e19d78240cd5146195443ff37a389b865d4a072b0",
+ "run_id": 51360737860,
+ "schema": "analyst-terminal/1",
+ "status": "stay_out",
+ "window": "W2",
+ "writer": "merge",
+ "written_utc": "2026-12-23T14:50:31Z"
+}
