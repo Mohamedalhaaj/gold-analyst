@@ -1,0 +1,18 @@
+{
+ "attempts": [],
+ "call": null,
+ "call_id": "2026-12-24_W2b",
+ "deadline_utc": "2026-12-24T16:15:00Z",
+ "detail": null,
+ "entry_utc": "2026-12-24T16:30:00Z",
+ "head_sha": "f5b8bf7fdd689203069713f985331be080224799",
+ "mode": "canary",
+ "model_day": "2026-12-24",
+ "prev_chain_sha256": "8f8db106ebd2dadb359734013fb5f9ee5af1fada27edcda10d737882649ba626",
+ "run_id": 51628409404,
+ "schema": "analyst-terminal/1",
+ "status": "skipped:holiday",
+ "window": "W2b",
+ "writer": "closer",
+ "written_utc": "2026-12-24T16:50:35Z"
+}
