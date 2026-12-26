@@ -1,0 +1,10 @@
+{
+ "effective_from": "2026-12-28",
+ "iso_week": "2026-W52",
+ "playbook_sha256": "8801bba200fbaf5b9e6090da6c10285687f7c6180ad7b162798eb98438134c31",
+ "schema": "analyst-revision/1",
+ "status": "written",
+ "version": 8,
+ "writer": "merge",
+ "written_utc": "2026-12-26T18:20:24Z"
+}
