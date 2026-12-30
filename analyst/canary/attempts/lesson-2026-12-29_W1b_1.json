@@ -1,0 +1,20 @@
+{
+ "call_id": "2026-12-29_W1b",
+ "code_sha8": "e6aa8939",
+ "draw_id": "lesson-2026-12-29_W1b",
+ "kind": "lesson",
+ "manifest_sha256": "e6aa8939b65d243491b4085f84826fb32a7f4dab64fff69b9c1fe36eb33324fa",
+ "mode": "canary",
+ "n": 1,
+ "repo_head_sha": "fff36d64ec60086b71cb156d13622a053808c11d",
+ "routine_prompt_sha256": "8ea40e411ddee6804b4f3292e350ecbbe2a4393d9b37f0dd1fffa8d9433bf8d3",
+ "schema": "analyst-attempt/2",
+ "self_reported": {
+  "cc_version": "2.1.358 (Claude Code)",
+  "model": null,
+  "note": "self-reported, unverified",
+  "session_id": "d478c179-8ff4-51f1-acc9-8e28760f5e9b",
+  "started_utc": "2026-12-30T16:40:50Z"
+ },
+ "wake": null
+}
