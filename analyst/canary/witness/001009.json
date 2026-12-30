@@ -1,0 +1,91 @@
+{
+ "comment": {
+  "body_sha256": "94f56aa80fe9344bc5ba24ce86dd9639eecc6783bb9f402c1d0628fcf58fba80",
+  "created_utc": "2026-12-30T14:50:26Z",
+  "id": 8224649059,
+  "issue": 1
+ },
+ "file_sha256": "924242f2d79500ac3691e0f23b7a9d38d7009dbbbf74a70e2a441567e635d691",
+ "id": "2026-12-30_W2",
+ "kind": "terminal",
+ "mode": "canary",
+ "path": "analyst/canary/terminal/2026-12-30_W2.json",
+ "push": {
+  "activity_id": 57564386229,
+  "activity_type": "branch_creation",
+  "activity_utc": "2026-12-30T13:53:58Z",
+  "actor": "Mohamedalhaaj",
+  "after": "5fc07f2e9ed66dcb987db90aeb9eee9ac989000b",
+  "before": "0000000000000000000000000000000000000000",
+  "ref": "refs/heads/claude/analyst-canary-call-2026-12-30_W2",
+  "repo": "Mohamedalhaaj/gold-analyst-inbox"
+ },
+ "reason": null,
+ "run": {
+  "attempt": 1,
+  "created_utc": "2026-12-30T14:50:01Z",
+  "event": "workflow_dispatch",
+  "id": 52773948009,
+  "workflow": "analyst-merge"
+ },
+ "schema": "analyst-witness/1",
+ "seq": 1009,
+ "status": "accepted",
+ "terminal": {
+  "call_sha256": "2a795a73a177d863402a9f47b8a76126f47f409a647160eea659166f3f0611c1",
+  "detail": null,
+  "prev_chain_sha256": "d36100d7acf77f77c3c36e5f019f82dbb94fd918000f91d194091e324417a898",
+  "push_sha": "5fc07f2e9ed66dcb987db90aeb9eee9ac989000b",
+  "status": "review_hold",
+  "terminal_sha256": "924242f2d79500ac3691e0f23b7a9d38d7009dbbbf74a70e2a441567e635d691"
+ },
+ "window": {
+  "deadline_utc": "2026-12-30T14:15:00Z",
+  "entry_utc": "2026-12-30T14:30:00Z",
+  "time_source": "activity",
+  "time_utc": "2026-12-30T13:53:58Z",
+  "void": false
+ },
+ "writes": [
+  {
+   "path": "analyst/canary/terminal/2026-12-30_W2.json",
+   "record": {
+    "attempts": [
+     {
+      "n": 1,
+      "path": "analyst/canary/attempts/2026-12-30_W2_1.json",
+      "sha256": "000c4abd6b05c2f5c920c5c9786969aa6d0bec05a2799390108a42c5d78d7953",
+      "time_utc": "2026-12-30T13:51:12Z",
+      "void": false,
+      "witness_seq": 1007
+     }
+    ],
+    "call": {
+     "lock_utc": "2026-12-30T13:53:58Z",
+     "path": "analyst/canary/calls/2026-12-30_W2.json",
+     "plan_status": "review_hold",
+     "push_sha": "5fc07f2e9ed66dcb987db90aeb9eee9ac989000b",
+     "sha256": "2a795a73a177d863402a9f47b8a76126f47f409a647160eea659166f3f0611c1",
+     "time_source": "activity",
+     "witness_seq": 1008
+    },
+    "call_id": "2026-12-30_W2",
+    "deadline_utc": "2026-12-30T14:15:00Z",
+    "detail": null,
+    "entry_utc": "2026-12-30T14:30:00Z",
+    "head_sha": "24c1b669385c230cd09b25a6667802614d150a52",
+    "mode": "canary",
+    "model_day": "2026-12-30",
+    "prev_chain_sha256": "d36100d7acf77f77c3c36e5f019f82dbb94fd918000f91d194091e324417a898",
+    "run_id": 52773948009,
+    "schema": "analyst-terminal/1",
+    "status": "review_hold",
+    "window": "W2",
+    "writer": "merge",
+    "written_utc": "2026-12-30T14:50:25Z"
+   },
+   "sha256": "924242f2d79500ac3691e0f23b7a9d38d7009dbbbf74a70e2a441567e635d691"
+  }
+ ],
+ "written_utc": "2026-12-30T14:50:25Z"
+}
